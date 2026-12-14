@@ -1,4 +1,9 @@
-"""Tiny maze shortest path: BFS from S to E, fewest steps or -1."""
+"""Tiny maze shortest path: BFS from S to E, fewest steps or -1.
+
+Grading reads /input/<id>.in and writes /output/<id>.out; stdin/stdout
+are only a local-preview fallback.
+"""
+import os
 import sys
 from collections import deque
 
@@ -43,5 +48,20 @@ def solve(data):
     return '\n'.join(answers)
 
 
+def run():
+    try:
+        names = [n for n in sorted(os.listdir('/input')) if n.endswith('.in')]
+    except OSError:
+        names = []
+    if names:
+        with open(os.path.join('/input', names[0]), encoding='utf-8') as f:
+            result = solve(f.read())
+        os.makedirs('/output', exist_ok=True)
+        with open(os.path.join('/output', names[0][:-3] + '.out'), 'w', encoding='utf-8') as f:
+            f.write(result + '\n')
+    else:
+        print(solve(sys.stdin.read()))
+
+
 if __name__ == '__main__':
-    print(solve(sys.stdin.read()))
+    run()
